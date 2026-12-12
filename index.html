@@ -1,0 +1,141 @@
+# Raven-Calender-
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d1b">
+<title>Raven Calendar — RavenWood Games</title>
+<style>
+:root{--bg:#080c18;--panel:#111a2d;--panel2:#17233a;--line:#293751;--text:#edf3ff;--muted:#9baac4;--gold:#e8c879;--cyan:#76d8e8;--purple:#b69aff;--red:#ff8d9a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#23345b 0,#0a1020 45%,#070b15 100%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;color:inherit}.app{max-width:1180px;margin:auto;padding:22px 18px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border:1px solid #58658b;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#26395e,#11182a);font-size:25px;box-shadow:0 8px 30px #0006}.brand h1{font-size:clamp(22px,4vw,30px);margin:0;letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:2px;text-transform:uppercase}.live{border:1px solid #344968;background:#111d30;color:#b8dbe9;padding:9px 12px;border-radius:999px;font-size:12px}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-bottom:16px}.hero-card,.calendar-card,.side-card{background:linear-gradient(145deg,#141f35ee,#0f1729ee);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 45px #0003}.hero-card{padding:20px;min-height:142px;position:relative;overflow:hidden}.hero-card:after{content:"☾";position:absolute;right:24px;top:-26px;font-size:150px;color:#d8dfff0b}.eyebrow{font-size:11px;color:var(--cyan);letter-spacing:2px;text-transform:uppercase}.today{font-size:clamp(22px,4vw,34px);font-weight:750;margin:8px 0}.sub{color:var(--muted);font-size:13px}.moon-now{display:flex;align-items:center;gap:16px}.moon-symbol{font-size:52px;filter:drop-shadow(0 0 15px #b7c7ff55)}.moon-meta strong{display:block;font-size:18px}.moon-meta span{font-size:12px;color:var(--muted)}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 12px}.navgroup{display:flex;align-items:center;gap:8px}.navbtn,.todaybtn,.yearbtn{border:1px solid #34445f;background:#16223a;padding:9px 13px;border-radius:11px}.navbtn:hover,.todaybtn:hover,.yearbtn:hover{background:#223452}.month-title{font-size:22px;font-weight:750;min-width:190px;text-align:center}.year-switch{display:flex;gap:6px;align-items:center}.year-switch button{border:1px solid #34445f;background:#111c30;border-radius:10px;padding:8px 11px}.year-switch button.active{border-color:var(--gold);color:var(--gold);background:#3a3222}
+.calendar-card{padding:14px;perspective:1500px}.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.weekdays div{text-align:center;color:#91a1bd;font-size:11px;text-transform:uppercase;letter-spacing:1px;padding:8px 0}.day{min-height:103px;border:1px solid #293750;border-radius:12px;background:linear-gradient(145deg,#17243b,#111a2c);padding:8px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s,background .2s}.day:hover{transform:translateY(-2px);border-color:#7288b3}.day.empty{background:transparent;border-color:transparent}.day.today{border:1px solid var(--gold);box-shadow:inset 0 0 0 1px #e8c87922}.day.selected{outline:2px solid var(--cyan);outline-offset:1px}.num{font-size:13px;font-weight:700;color:#e7edfa}.phase{font-size:24px;line-height:1.35;margin-top:3px}.daylabel{font-size:10px;color:#9caec9;line-height:1.25}.event-dots{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}.dot{font-size:9px;padding:3px 5px;border-radius:6px;background:#263b57;color:#bdeaf2}.dot.eclipse{background:#493a2b;color:#ffe0a1}.dot.comet{background:#352b53;color:#d8c4ff}.flip{animation:pageFlip .48s ease both;transform-origin:left center}@keyframes pageFlip{0%{transform:rotateY(-9deg);opacity:.35}100%{transform:rotateY(0);opacity:1}}
+.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin:13px 2px 2px}.legend span{display:flex;align-items:center;gap:5px}
+.below{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:14px}.side-card{padding:17px}.side-card h2{font-size:16px;margin:0 0 12px}.event-list{display:grid;gap:9px}.event{display:flex;gap:11px;align-items:flex-start;padding:10px;border:1px solid #2b3953;background:#121e32;border-radius:12px}.event-icon{font-size:23px}.event strong{display:block;font-size:13px}.event small{display:block;color:var(--muted);font-size:11px;line-height:1.5;margin-top:3px}.tag{display:inline-block;font-size:9px;padding:3px 6px;border-radius:5px;background:#253d42;color:#a8e8d6;margin-top:5px}.tag.uncertain{background:#493b28;color:#ffdfa0}
+.detail{margin-top:14px;background:linear-gradient(120deg,#182641,#121b2e);border:1px solid #33445f;border-radius:16px;padding:15px;min-height:98px}.detail h3{margin:0 0 5px;font-size:15px}.detail p{margin:4px 0;color:#b2bfd4;font-size:12px;line-height:1.55}
+.sources{margin-top:18px;color:#8392ad;font-size:10px;line-height:1.7}.sources a{color:#9bc8e7;text-decoration:none}.sources a:hover{text-decoration:underline}.foot{text-align:center;color:#74839f;font-size:10px;margin-top:22px;letter-spacing:1px}
+@media(max-width:760px){.hero,.below{grid-template-columns:1fr}.day{min-height:78px;padding:6px}.phase{font-size:19px}.daylabel{font-size:9px}.dot{font-size:8px;padding:2px 4px}.app{padding:15px 10px 35px}.calendar-card{padding:8px}.weekdays,.days{gap:4px}.weekdays div{font-size:9px}.month-title{min-width:150px;font-size:19px}}
+@media(max-width:390px){.day{min-height:68px}.phase{font-size:17px}.daylabel{display:none}.dot{font-size:7px}.navbtn{padding:8px 10px}.month-title{min-width:130px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">🌙</div><div><h1>Raven Calendar</h1><small>RavenWood Games · Astronomy</small></div></div><div class="live">✦ CALENDARIO ASTRONÓMICO</div></header>
+<section class="hero">
+ <div class="hero-card"><div class="eyebrow">FECHA DE HOY · ESTADOS UNIDOS</div><div class="today" id="todayDate">—</div><div class="sub" id="todayInfo">Consultando el cielo...</div></div>
+ <div class="hero-card moon-now"><div class="moon-symbol" id="currentMoon">🌔</div><div class="moon-meta"><strong id="currentPhase">Fase lunar</strong><span id="illumination">Iluminación aproximada</span><span id="nextPhase"></span></div></div>
+</section>
+<div class="controls">
+ <div class="navgroup"><button class="navbtn" id="prev">‹</button><div class="month-title" id="monthTitle">Mes 2026</div><button class="navbtn" id="next">›</button><button class="todaybtn" id="goToday">Hoy</button></div>
+ <div class="year-switch"><button data-year="2026">2026</button><button data-year="2027">2027</button><button data-year="2028">2028</button></div>
+</div>
+<section class="calendar-card"><div class="weekdays"><div>Dom</div><div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div></div><div class="days" id="days"></div><div class="legend"><span>🌑 Luna nueva</span><span>🌓 Cuarto creciente</span><span>🌕 Luna llena</span><span>🌗 Cuarto menguante</span><span>🌞 Eclipse solar</span><span>🌘 Eclipse lunar</span><span>☄️ Cometa</span></div></section>
+<div class="detail" id="detail"><h3>Seleccioná un día</h3><p>Tocá cualquier fecha para ver su fase lunar y los eventos astronómicos registrados.</p></div>
+<section class="below">
+ <div class="side-card"><h2>🔭 Próximos eclipses (2026–2028)</h2><div class="event-list" id="eclipses"></div></div>
+ <div class="side-card"><h2>☄️ Seguimiento de cometas</h2><div class="event-list" id="comets"></div></div>
+</section>
+<div class="sources">
+ <b>Fuentes astronómicas:</b>
+ <a href="https://eclipse.gsfc.nasa.gov/eclipse.html" target="_blank" rel="noopener">NASA Eclipse</a> ·
+ <a href="https://www.timeanddate.com/eclipse/in/usa" target="_blank" rel="noopener">Visibilidad en Estados Unidos</a> ·
+ <a href="https://aa.usno.navy.mil/data/MoonPhases" target="_blank" rel="noopener">US Naval Observatory</a> ·
+ <a href="https://openearth.live/comets-and-asteroids" target="_blank" rel="noopener">Seguimiento de cometas</a>.
+ <br>Las fases lunares mostradas en la cuadrícula son una estimación calculada localmente; los eclipses se cargan con fechas de catálogos astronómicos. La visibilidad depende de la ubicación y el horario local en EE. UU. Los pronósticos de brillo de cometas pueden cambiar.
+</div>
+<div class="foot">RAVENWOOD GAMES © 2026 · EXPLORÁ EL UNIVERSO</div>
+</div>
+<script>
+const MONTHS=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const now=new Date(), localToday=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+let view=new Date(Math.max(new Date(2026,11,1),Math.min(new Date(2028,11,1),new Date(localToday.getFullYear(),localToday.getMonth(),1))));
+let selected=null;
+const eclipses=[
+{date:'2026-02-17',name:'Eclipse anular de Sol',type:'solar',detail:'Eclipse anular. No visible desde Estados Unidos; la franja de anularidad pasa por la Antártida y regiones remotas del hemisferio sur.'},
+{date:'2026-03-03',name:'Eclipse total de Luna',type:'lunar',detail:'Eclipse total lunar. Visible en gran parte de Norteamérica, el Pacífico, Australia y Asia; en EE. UU. será observable durante la madrugada.'},
+{date:'2026-08-12',name:'Eclipse total de Sol',type:'solar',detail:'La totalidad cruza el Ártico, Groenlandia, Islandia y España. En Estados Unidos se verá como eclipse solar parcial en el noreste y norte del país.'},
+{date:'2026-08-28',name:'Eclipse parcial de Luna',type:'lunar',detail:'Eclipse parcial lunar profundo. Amplia visibilidad en todo Estados Unidos, el resto de América, Europa y África.'},
+{date:'2027-02-06',name:'Eclipse anular de Sol',type:'solar',detail:'Eclipse anular. La trayectoria cruza Sudamérica, el Atlántico y África. No visible desde Estados Unidos.'},
+{date:'2027-02-20',name:'Eclipse penumbral de Luna',type:'lunar',detail:'Eclipse penumbral sutil. Visible en gran parte de Estados Unidos, el resto de las Américas, Europa y África.'},
+{date:'2027-07-18',name:'Eclipse penumbral de Luna',type:'lunar',detail:'Eclipse penumbral muy tenue. No visible desde Estados Unidos continental; observable en Asia, Australia y el Pacífico.'},
+{date:'2027-08-02',name:'Eclipse total de Sol',type:'solar',detail:'La franja de totalidad atraviesa el sur de España, el norte de África y Medio Oriente. No visible desde Estados Unidos.'},
+{date:'2027-08-17',name:'Eclipse penumbral de Luna',type:'lunar',detail:'Eclipse penumbral; visible en partes de Estados Unidos (especialmente oeste y centro), el Pacífico y Oceanía.'},
+{date:'2028-01-12',name:'Eclipse parcial de Luna',type:'lunar',detail:'Eclipse parcial lunar. Visible en todo Estados Unidos, el continente americano, Europa y África.'},
+{date:'2028-01-26',name:'Eclipse anular de Sol',type:'solar',detail:'Eclipse anular. La franja atraviesa Sudamérica y España; no visible desde Estados Unidos continental.'},
+{date:'2028-07-06',name:'Eclipse parcial de Luna',type:'lunar',detail:'Eclipse parcial lunar; visibilidad en Europa, África, Asia y Australia. No visible desde Estados Unidos.'},
+{date:'2028-07-22',name:'Eclipse total de Sol',type:'solar',detail:'La totalidad cruza Australia y Nueva Zelanda. No visible desde Estados Unidos.'},
+{date:'2028-12-31',name:'Eclipse total de Luna',type:'lunar',detail:'Eclipse total lunar previsto por el catálogo NASA; visible principalmente en Europa, África, Asia, Australia y el Pacífico (posible visibilidad parcial al amanecer en Alaska/Hawái).'}
+];
+const comets=[
+{date:'2027-01-30',name:'P/2020 G1 (Pimentel)',detail:'Acercamiento calculado a unas 181 distancias lunares. Solución orbital disponible; no es un paso extremadamente cercano.'},
+{date:'2027-02-03',name:'2P/Encke',detail:'Paso más cercano a la Tierra previsto en torno a 0,62 UA (aprox. 93 millones de km). Cometa periódico conocido; visibilidad y brillo no están garantizados.'},
+{date:'2027-06-22',name:'C/2025 Y1 (ATLAS)',detail:'Acercamiento a la Tierra señalado para esta fecha en previsiones de observación. El brillo real de un cometa puede variar.'},
+{date:'2027-10-23',name:'300P/Catalina',detail:'Acercamiento calculado a unas 92 distancias lunares. No representa riesgo de impacto.'},
+{date:'2028-05-13',name:'C/2026 V3 (Lemmon)',detail:'Distancia mínima calculada de unos 2,03 UA (aprox. 303 millones de km): no es un acercamiento cercano a escala terrestre.'},
+{date:'2028-11-06',name:'C/2026 C1 (Tsuchinshan)',detail:'Fecha prevista de perihelio (máxima aproximación al Sol), no de paso cercano a la Tierra. El brillo futuro todavía es incierto.'}
+];
+const pad=n=>String(n).padStart(2,'0'), key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const utcDate=s=>new Date(s+'T12:00:00');
+function moonInfo(date){
+ const epoch=Date.UTC(2000,0,6,18,14), syn=29.530588853;
+ const days=(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate(),12)-epoch)/86400000;
+ const age=((days%syn)+syn)%syn, f=age/syn;
+ let name,icon;
+ if(f<.035||f>.965){name='Luna nueva';icon='🌑'}
+ else if(f<.215){name='Luna creciente';icon='🌒'}
+ else if(f<.285){name='Cuarto creciente';icon='🌓'}
+ else if(f<.465){name='Gibosa creciente';icon='🌔'}
+ else if(f<.535){name='Luna llena';icon='🌕'}
+ else if(f<.715){name='Gibosa menguante';icon='🌖'}
+ else if(f<.785){name='Cuarto menguante';icon='🌗'}
+ else{name='Luna menguante';icon='🌘'}
+ const illumination=Math.round((1-Math.cos(2*Math.PI*f))/2*100);
+ const next=['Luna nueva','Cuarto creciente','Luna llena','Cuarto menguante'];
+ const targets=[0,.25,.5,.75];let best=Infinity,idx=0;
+ targets.forEach((t,i)=>{let delta=(t-f+1)%1;if(delta<best){best=delta;idx=i}});
+ return {name,icon,illumination,next:next[idx],days:Math.round(best*syn)};
+}
+function eventsFor(date){const k=key(date);return {e:eclipses.filter(x=>x.date===k),c:comets.filter(x=>x.date===k)}}
+function render(){
+ const y=view.getFullYear(),m=view.getMonth();document.getElementById('monthTitle').textContent=MONTHS[m]+' '+y;
+ document.querySelectorAll('.year-switch button').forEach(b=>b.classList.toggle('active',+b.dataset.year===y));
+ const first=new Date(y,m,1).getDay(),count=new Date(y,m+1,0).getDate(),days=document.getElementById('days');days.innerHTML='';
+ for(let i=0;i<first;i++){let e=document.createElement('div');e.className='day empty';days.append(e)}
+ for(let n=1;n<=count;n++){
+  const d=new Date(y,m,n),p=moonInfo(d),ev=eventsFor(d),el=document.createElement('button');
+  el.className='day'+(key(d)===key(localToday)?' today':'')+(selected&&key(d)===key(selected)?' selected':'');
+  el.innerHTML=`<div class="num">${n}</div><div class="phase">${p.icon}</div><div class="daylabel">${p.name}</div><div class="event-dots">${ev.e.map(x=>`<span class="dot eclipse">${x.type==='solar'?'☀ Solar':'🌘 Lunar'}</span>`).join('')}${ev.c.map(x=>'<span class="dot comet">☄ Cometa</span>').join('')}</div>`;
+  el.addEventListener('click',()=>{selected=d;render();showDetail(d)});days.append(el);
+ }
+ days.classList.remove('flip');void days.offsetWidth;days.classList.add('flip');
+}
+function showDetail(d){
+ const p=moonInfo(d),ev=eventsFor(d),box=document.getElementById('detail');
+ box.innerHTML=`<h3>${d.toLocaleDateString('es-US',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</h3><p>${p.icon} <b>${p.name}</b> · Iluminación aproximada: ${p.illumination}%</p>`+
+ (ev.e.map(x=>`<p>🌞/🌘 <b>${x.name}</b> — ${x.detail}</p>`).join(''))+
+ (ev.c.map(x=>`<p>☄️ <b>${x.name}</b> — ${x.detail}</p>`).join(''))+
+ ((!ev.e.length&&!ev.c.length)?'<p>No hay un eclipse o acercamiento de cometa destacado cargado para esta fecha.</p>':'');
+}
+function renderLists(){
+ document.getElementById('eclipses').innerHTML=eclipses.map(x=>`<div class="event"><div class="event-icon">${x.type==='solar'?'🌞':'🌘'}</div><div><strong>${utcDate(x.date).toLocaleDateString('es-US',{day:'numeric',month:'long',year:'numeric'})} · ${x.name}</strong><small>${x.detail}</small><span class="tag">Fecha de catálogo</span></div></div>`).join('');
+ document.getElementById('comets').innerHTML=comets.map((x,i)=>`<div class="event"><div class="event-icon">☄️</div><div><strong>${utcDate(x.date).toLocaleDateString('es-US',{day:'numeric',month:'long',year:'numeric'})} · ${x.name}</strong><small>${x.detail}</small><span class="tag ${i===5?'uncertain':''}">${i===5?'Perihelio previsto · brillo incierto':'Efeméride orbital publicada'}</span></div></div>`).join('');
+}
+function updateToday(){
+ const p=moonInfo(localToday);
+ document.getElementById('todayDate').textContent=localToday.toLocaleDateString('es-US',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ document.getElementById('todayInfo').textContent='Calendario astronómico · Estados Unidos (EE. UU.)';
+ document.getElementById('currentMoon').textContent=p.icon;document.getElementById('currentPhase').textContent=p.name;document.getElementById('illumination').textContent=`Iluminación aproximada: ${p.illumination}%`;document.getElementById('nextPhase').textContent=`Próxima fase principal: ${p.next} en ~${p.days} días`;
+}
+function move(n){view=new Date(view.getFullYear(),view.getMonth()+n,1);if(view<new Date(2026,0,1))view=new Date(2026,0,1);if(view>new Date(2028,11,1))view=new Date(2028,11,1);selected=null;render();document.getElementById('detail').innerHTML='<h3>Seleccioná un día</h3><p>Tocá cualquier fecha para ver sus datos astronómicos.</p>'}
+document.getElementById('prev').onclick=()=>move(-1);document.getElementById('next').onclick=()=>move(1);
+document.getElementById('goToday').onclick=()=>{view=new Date(localToday.getFullYear(),localToday.getMonth(),1);if(view<new Date(2026,0,1))view=new Date(2026,0,1);if(view>new Date(2028,11,1))view=new Date(2028,11,1);selected=localToday;render();showDetail(localToday)};
+document.querySelectorAll('.year-switch button').forEach(b=>b.onclick=()=>{view=new Date(+b.dataset.year,view.getMonth(),1);selected=null;render()});
+updateToday();render();renderLists();
+</script>
+</body></html>
+```
